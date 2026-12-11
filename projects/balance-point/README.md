@@ -2,6 +2,47 @@
 
 A runnable finance operations prototype that explains the difference between invoiced amounts and incoming payments. Built as an extension of Chizitalu Obiajulu's portfolio concept.
 
+
+## Product Requirements (PRD)
+
+> Retrospective MVP specification for this portfolio prototype. User personas, validation targets and future launch gates are proposed, not evidence of production adoption.
+
+### Problem statement
+Finance operations teams must reconcile invoices with incoming payments, often investigating discrepancies manually across separate ledgers. Unexplained differences delay resolution and create a risk of incorrect allocations.
+
+### Target users
+- Primary: accounts receivable and reconciliation analysts.
+- Secondary: finance operations managers reviewing outstanding exceptions.
+
+### Goals and non-goals
+- Goals: identify unmatched amounts, explain each exception, and reduce manual investigation effort without sacrificing accuracy.
+- Non-goals: execute payments, infer ambiguous matches, connect to banks, or provide production accounting controls.
+
+### User stories
+- As an analyst, I want to import invoice and payment ledgers so I can reconcile them in one view.
+- As an analyst, I want to inspect contributing payment IDs so I can explain discrepancies.
+- As a manager, I want to filter exceptions so I can prioritize unresolved balances.
+
+### Requirements
+| Priority | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| P0 | Import and validate CSV ledgers | Invalid imports leave the existing ledger unchanged. |
+| P0 | Reconcile exact invoice references | Split payments aggregate in integer cents; underpaid, overpaid, unpaid and matched invoices are distinguished. |
+| P0 | Surface exceptions | Unknown references remain unallocated; investigation shows relevant payment IDs and reasons. |
+| P1 | Search, filter and summarize | Users can isolate exceptions; received totals include unallocated payments. |
+
+### Success metrics
+Proposed validation targets, not measured results:
+- At least 30% lower median time to investigate an exception versus a spreadsheet baseline.
+- At least 99% correct classifications on a labeled synthetic dataset; zero incorrect automatic allocations in the test set.
+- At least 90% unassisted completion of import-to-investigation tasks in usability testing.
+
+### Launch plan
+1. Current stage: runnable local prototype with synthetic CSVs and documented tests.
+2. Validate with 5–8 finance operators using representative synthetic ledgers and a timed spreadsheet comparison.
+3. Refine exception handling; add authentication, persistence, auditability and scale testing before a controlled pilot.
+4. Expand only after accuracy and workflow targets are met and finance/security owners approve.
+
 ## Run locally
 
 Requires Python 3; no package installation or API keys.
