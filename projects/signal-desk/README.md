@@ -2,6 +2,48 @@
 
 An independent support operations prototype developed from Chizitalu Obiajulu's portfolio concept. This first iteration handles checkout failures only, using transparent rules and synthetic tickets.
 
+
+## Product Requirements (PRD)
+
+> Retrospective MVP specification for this portfolio prototype. User personas, validation targets and future launch gates are proposed, not evidence of production adoption.
+
+### Problem statement
+Support teams handling checkout incidents need to identify which failures block purchases and prioritize them consistently. Arrival order alone can bury widespread or uncompensated failures, while unclear workaround status creates triage uncertainty.
+
+### Target users
+- Primary: support agents and incident triage leads.
+- Secondary: ecommerce operations and customer experience managers.
+
+### Goals and non-goals
+- Goals: classify checkout incidents transparently, surface purchase-blocking failures, and rerank the queue as impact changes.
+- Non-goals: automated ticket resolution, revenue-loss prediction, live AI, integrations, notifications or production SLA enforcement.
+
+### User stories
+- As an agent, I want to see why a ticket is critical so I can act confidently.
+- As a triage lead, I want tickets ordered by severity, affected customer count and age so I can allocate attention consistently.
+- As an agent, I want an explicit action when workaround status is unknown so uncertainty does not hide a potentially blocking issue.
+
+### Requirements
+| Priority | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| P0 | Classify checkout incidents | No working link is Critical; confirmed working link is High; unknown is Critical with Needs triage and a link-check instruction. |
+| P0 | Rank the queue | Sort by priority, descending affected customers, oldest arrival, then ticket ID for exact ties. |
+| P0 | Recalculate on edits | Changes to workaround or customer count immediately update classification and queue order without mutating input records. |
+| P1 | Explain decisions | Display priority rationale and next action; customer count is not represented as revenue loss. |
+
+### Success metrics
+Proposed targets, not measured results:
+- At least 95% agreement with expert-labeled incident priority scenarios; zero missed Critical cases in the validation set.
+- At least 30% lower median triage decision time versus manual ordering.
+- At least 90% of agents correctly explain the priority and next action during usability testing.
+- Monitor maximum wait by severity and customer-count band to detect starvation before pilot expansion.
+
+### Launch plan
+1. Current stage: local checkout triage and queue prototype with synthetic tickets and documented tests.
+2. Validate labels and explanations with support leads; compare manual and prototype triage using the same cases.
+3. Add strict timestamp validation, aging/escalation policy, overrides, integrations, access controls and audit records before a controlled pilot.
+4. Expand to other incident types only after checkout accuracy and fairness gates pass.
+
 ## Run
 
 From this folder, start a local server:
