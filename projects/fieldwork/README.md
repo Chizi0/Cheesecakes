@@ -2,6 +2,49 @@
 
 A technician-dispatch portfolio prototype using synthetic records.
 
+
+## Product Requirements (PRD)
+
+> Retrospective MVP specification for this portfolio prototype. User personas, validation targets and future launch gates are proposed, not evidence of production adoption.
+
+### Problem statement
+Dispatchers need to fill field-service jobs quickly without sending technicians who lack required qualifications or are already committed. Selecting on proximity alone can cause unsafe assignments, rework and missed service windows.
+
+### Target users
+- Primary: field-service dispatchers and operations coordinators.
+- Secondary: technicians managing job progress and availability; service managers.
+
+### Goals and non-goals
+- Goals: enforce qualification and availability constraints, minimize estimated travel among eligible technicians, and prevent premature reassignment.
+- Non-goals: live GPS routing, credential verification, payroll, external notifications, or production multi-dispatcher coordination.
+
+### User stories
+- As a dispatcher, I want only qualified and confirmed available technicians considered so I can avoid invalid assignments.
+- As a technician, I want to update job progress and explicitly confirm readiness for another job.
+- As a dispatcher, I want a pending job to remain unassigned when no technician qualifies.
+
+### Requirements
+| Priority | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| P0 | Enforce hard eligibility | Missing or mismatched certifications, busy technicians and unconfirmed availability cannot qualify. |
+| P0 | Select and reserve | Shortest supplied travel estimate wins among eligible candidates; ties are deterministic; assignment updates job and roster together. |
+| P0 | Enforce job lifecycle | Assigned → En route → In progress → Completed; completion clears reservation but does not restore availability. |
+| P0 | Handle no match | Job remains pending and no technician is reserved. |
+| P1 | Confirm readiness | Only a nonbusy technician can explicitly confirm availability with a timestamp. |
+
+### Success metrics
+Proposed targets, not measured results:
+- Zero ineligible assignments across a labeled scenario suite.
+- At least 30% lower median dispatch decision time versus manual selection.
+- 100% of tested completed jobs require explicit availability confirmation before reassignment.
+- At least 90% unassisted completion of dispatch and job-cycle tasks in usability testing.
+
+### Launch plan
+1. Current stage: local synthetic dispatch and lifecycle prototype with documented tests.
+2. Test with dispatchers and technicians using qualification, no-match and busy-worker scenarios.
+3. Add verified credentials, live travel estimates, authenticated users, stale-availability handling and atomic reservations before a limited pilot.
+4. Expand after safety, assignment accuracy and operational workflow gates pass.
+
 ## First approved rule
 
 The job's required certification is a hard eligibility condition. A closer technician without it cannot qualify through travel time. `eligibility.mjs` checks an exact certification identifier in the supplied list. Missing credential information is flagged for verification rather than assumed valid.
