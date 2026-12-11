@@ -2,6 +2,49 @@
 
 An independent healthcare operations portfolio prototype. Initial objective: give staff a shared view of waiting patients, room readiness, and handoffs using synthetic data.
 
+
+## Product Requirements (PRD)
+
+> Retrospective MVP specification for this portfolio prototype. User personas, validation targets and future launch gates are proposed, not evidence of production adoption.
+
+### Problem statement
+Fragmented visibility into patient queues, room readiness and cleaning handoffs can leave usable rooms idle or cause premature assignment. Staff need a shared operational workflow that respects clinical priorities set by qualified personnel.
+
+### Target users
+- Primary: patient-flow coordinators, charge nurses and environmental services staff.
+- Secondary: hospital operations managers monitoring room turnaround and handoffs.
+
+### Goals and non-goals
+- Goals: make room readiness explicit, coordinate cleaning assignments, reduce avoidable idle time and assign waiting patients fairly within staff-selected priority groups.
+- Non-goals: clinical triage, diagnosis, EHR integration, real patient records, workforce performance scoring or production hospital deployment.
+
+### User stories
+- As a coordinator, I want cleaning status visible so I never assign a patient to an unready room.
+- As a cleaner, I want tasks allocated according to shift, break and workload eligibility so assignments are feasible.
+- As a coordinator, I want the longest-waiting eligible patient within the selected priority group assigned when a room is confirmed ready.
+
+### Requirements
+| Priority | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| P0 | Enforce room lifecycle | Occupied → Needs cleaning → Being cleaned → Available; assignment is blocked until readiness is confirmed. |
+| P0 | Allocate cleaning | Only on-shift, off-break, unreserved cleaners qualify; oldest last assignment wins; no eligible cleaner produces an awaiting flag. |
+| P0 | Respect schedule changes | Active tasks remain assigned during breaks or shift changes with review flags; new task starts during breaks are blocked. |
+| P0 | Assign waiting patients | Match room type and staff-selected priority; choose longest wait with deterministic ties; update patient and room together. |
+| P1 | Track turnaround | Record assignment, start and finish separately so waiting and cleaning durations can be distinguished. |
+
+### Success metrics
+Proposed targets, not measured results:
+- Zero premature room assignments or incorrect priority-group selections in scenario tests.
+- At least 20% reduction in median patient-departure-to-ready time versus a simulated manual baseline.
+- At least 20% reduction in ready-to-assignment delay for eligible waiting patients.
+- At least 90% unassisted completion of the room turnaround workflow by representative staff.
+
+### Launch plan
+1. Current stage: local synthetic room, cleaning, scheduling and queue prototype.
+2. Validate workflows with patient-flow and environmental services staff using simulated scenarios, including breaks and unavailable resources.
+3. Before any real-data pilot, add role-based access, durable audit records, privacy/security review, atomic assignments and explicit arrival/reservation states.
+4. Pilot with operational and clinical governance approval; expand only after safety and workflow gates pass.
+
 ## Initial scope
 
 - Track room states: available, occupied, needs cleaning, and being cleaned.
