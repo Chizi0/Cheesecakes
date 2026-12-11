@@ -1,0 +1,31 @@
+name: Portfolio CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio-tests:
+    name: Portfolio tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Balance Point
+        run: node --test projects/balance-point/tests/*.test.mjs
+      - name: Fieldwork
+        run: node --test projects/fieldwork/*.test.mjs
+      - name: Room to Care
+        run: node --test projects/room-to-care/*.test.mjs
+      - name: Signal Desk
+        run: node --test projects/signal-desk/*.test.mjs
